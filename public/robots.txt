@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omareader.com/sitemap.xml

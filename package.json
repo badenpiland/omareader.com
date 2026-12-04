@@ -1,0 +1,12 @@
+{
+  "name": "omareader-site",
+  "private": true,
+  "type": "module",
+  "description": "The omareader.com website",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && npx --yes wrangler@4 pages dev dist"
+  }
+}

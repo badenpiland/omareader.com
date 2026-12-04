@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tokyo-night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omareader: Omarchy themes for the web</title>
+<meta name="description" content="A browser extension that repaints every web page in your current Omarchy theme, and follows along the moment you switch.">
+<link rel="canonical" href="https://omareader.com/">
+<meta name="theme-color" content="#1a1b26">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omareader.com/">
+<meta property="og:title" content="Omareader: Omarchy themes for the web">
+<meta property="og:description" content="Your Omarchy theme, on every web page. Switch themes and every open tab follows.">
+<meta property="og:image" content="https://omareader.com/img/social-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/omarchy-font.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>(function(){try{var t=localStorage.getItem("omareader-site-theme");if(t&&/^[a-z0-9-]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="logo" href="/" aria-label="omareader home"><span class="glyph"></span><b>omareader</b></a>
+    <nav class="main"><a href="https://github.com/badenpiland/omareader#readme">Manual</a><a href="https://github.com/badenpiland/omareader/releases">Releases</a><a href="https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md">Changelog</a></nav>
+    <div class="right">
+      <button class="icon-btn" id="open" type="button" aria-label="Change website theme" title="Change website theme (t)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.9 1.4-1.8l-.3-.9c-.4-1.1.4-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/badenpiland/omareader" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+      <a class="btn solid" href="#install"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span>Install</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="in hero" id="install">
+    <h1 class="word">omareader</h1>
+    <p class="tag">Your Omarchy theme, on every web page.</p>
+    <p class="lede">A Chromium extension that repaints the web in your current Omarchy theme, and follows along the moment you switch.</p>
+    <div class="install"><code id="cmd"><i>$ </i>curl -fsSL https://omareader.com/install | bash</code><button id="copy" type="button">copy</button></div>
+    <p class="fine">Installs into your Omarchy default browser. Restart the browser after. <a href="https://github.com/badenpiland/omareader/blob/main/install.sh">Read the script</a>.</p>
+  </section>
+
+  <div class="band deep">
+    <section class="in sec">
+      <div class="sec-head">
+        <h2>Pick a theme, the web follows</h2>
+        <p>Switch Omarchy's theme and every open tab changes with it. Try it here: this site wears the theme too.</p>
+      </div>
+      <div class="demo">
+        <div class="bar"><span>◂ ▸</span><span class="url">en.wikipedia.org/wiki/The_Blue_Marble</span><span class="glyph"></span></div>
+        <article class="page" id="page">
+          <p class="date">December 7, 1972</p>
+          <h3>The Blue Marble</h3>
+          <p>The crew of Apollo 17 took this picture on the way to the <a href="#top">Moon</a>, about 18,000 miles out. It is still just a page on the web: a heading, a paragraph and a link.</p>
+          <p>Every color it draws moves to the closest of the theme's own.</p>
+        </article>
+        <div class="popup" role="group" aria-label="Omareader popup">
+          <div class="ph"><span class="logo"><span class="glyph"></span><b>omareader</b></span><span id="pname">tokyo-night</span></div>
+          <button class="row" id="all" role="switch" aria-checked="true">everywhere<span class="sw"></span></button>
+          <button class="row" id="site" role="switch" aria-checked="true">wikipedia<span class="sw"></span></button>
+          <div class="pf"><span>▣ fetch site fixes daily</span><span>__VERSION__</span></div>
+        </div>
+      </div>
+      <p class="names" id="names"></p>
+      <p class="hint">Press <kbd>t</kbd> or the palette icon to browse all 22 themes.</p>
+    </section>
+  </div>
+
+  <div class="band">
+    <section class="in sec">
+      <div class="sec-head"><h2>Small on purpose</h2><p>Two switches and nothing to configure.</p></div>
+      <div class="cards">
+        <div class="card"><h3>Follows your theme</h3><p>Background, text, accents and the monospace font come from the theme Omarchy has set right now.</p></div>
+        <div class="card"><h3>The theme's own colors</h3><p>Reds, greens and blues on a page move to the theme's red, green and blue. Text stays readable.</p></div>
+        <div class="card"><h3>Two switches</h3><p>Everywhere, or just this site. <kbd>alt+shift+u</kbd> and <kbd>alt+shift+o</kbd>.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="band deep">
+    <section class="in sec">
+      <div class="sec-head"><h2>Works in your browser</h2><p class="soon">Firefox and Zen are coming in a future version.</p></div>
+      <div class="browsers"><div>Chromium</div><div>Chrome</div><div>Brave</div><div>Brave Origin</div><div>Edge</div></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span class="logo"><span class="glyph"></span><b>omareader</b></span>
+    <div class="cols">
+      <div><strong>Project</strong><a href="https://github.com/badenpiland/omareader">GitHub</a><a href="https://github.com/badenpiland/omareader/releases/latest">Latest release __VERSION__</a><a href="https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><strong>Omarchy</strong><a href="https://omarchy.org">omarchy.org</a><a href="https://github.com/omacom/omarchy/discussions/14632">Inclusion discussion</a></div>
+    </div>
+    <div class="legal">MIT. Bundles Dark Reader's engine (MIT). Not affiliated with Omarchy or Dark Reader.</div>
+  </div>
+</footer>
+
+<div class="picker" id="picker" hidden role="dialog" aria-modal="true" aria-label="Change website theme">
+  <button class="arrow l" id="prev" type="button" aria-label="Previous theme">&lt;</button>
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="pname" id="pickname"></div>
+  </div>
+  <button class="arrow r" id="next" type="button" aria-label="Next theme">&gt;</button>
+</div>
+
+<script src="/site.js" defer></script>
+</body>
+</html>
