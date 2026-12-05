@@ -128,6 +128,18 @@ h2 { margin: 0; font: 600 28px/1.2 var(--head); letter-spacing: -.025em; color: 
 .browsers div { background: var(--t-bg-deep); padding: 16px; font-size: 14px; text-align: center; }
 .soon { color: var(--t-muted); font-size: 13.5px; margin: 0; }
 
+/* FAQ */
+.faq { display: grid; gap: 1px; background: var(--t-surface-2); border: 1px solid var(--t-surface-2); }
+.faq details { background: var(--t-bg); }
+.faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; font: 500 15px/1.4 var(--head); color: var(--t-text); cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 18px/1 var(--mono); color: var(--t-muted); flex: none; }
+.faq details[open] summary::after { content: "−"; color: var(--t-brand); }
+.faq summary:hover { background: var(--t-surface); }
+.faq details p { margin: 0; padding: 0 20px 18px; max-width: 68ch; font-size: 14px; color: var(--t-second); }
+.faq details code, .faq details kbd { font: 500 12.5px var(--mono); color: var(--t-text); background: var(--t-surface); border: 1px solid var(--t-border); padding: 0 5px; }
+.faq details a { color: var(--t-brand); }
+
 footer { background: var(--t-bg-deep); border-top: 1px solid var(--t-surface-2); }
 footer .in { padding-block: 40px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--t-muted); }
 footer .logo b { font-size: 26px; }
@@ -154,6 +166,7 @@ footer .legal { flex-basis: 100%; border-top: 1px solid var(--t-surface-2); padd
 .pname small { display: block; margin-top: 8px; font: 400 12px var(--mono); color: rgb(255 255 255 / .7); letter-spacing: 0; }
 .arrow { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .3); background: rgb(0 0 0 / .5); color: #fff; font: 18px var(--mono); cursor: pointer; z-index: 3; }
 .arrow.l { left: max(12px, env(safe-area-inset-left, 0px)); } .arrow.r { right: max(12px, env(safe-area-inset-right, 0px)); }
+.picker .close { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .3); background: rgb(0 0 0 / .5); color: #fff; font: 22px/1 var(--mono); cursor: pointer; z-index: 3; }
 
 /* The switch: old page wipes open from the centre */
 @property --wipe { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }

@@ -9,24 +9,121 @@
 <meta name="theme-color" content="#1a1b26">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Omareader">
 <meta property="og:url" content="https://omareader.com/">
 <meta property="og:title" content="Omareader: Omarchy themes for the web">
 <meta property="og:description" content="Your Omarchy theme, on every web page. Switch themes and every open tab follows.">
 <meta property="og:image" content="https://omareader.com/img/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Omareader — your Omarchy theme on every web page">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Omareader: Omarchy themes for the web">
+<meta name="twitter:description" content="Your Omarchy theme, on every web page. Switch themes and every open tab follows.">
+<meta name="twitter:image" content="https://omareader.com/img/social-card.png">
+<meta name="twitter:image:alt" content="Omareader — your Omarchy theme on every web page">
 <link rel="preload" href="/fonts/omarchy-font.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Omareader",
+      "url": "https://omareader.com/",
+      "description": "A browser extension that repaints every web page in your current Omarchy theme, and follows along the moment you switch."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Omareader",
+      "url": "https://omareader.com/",
+      "description": "A free, open-source Chromium browser extension for Omarchy Linux that repaints every web page in your active Omarchy theme and updates every open tab the moment you switch themes.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Linux (Omarchy)",
+      "softwareVersion": "__VERSION__",
+      "downloadUrl": "https://omareader.com/install",
+      "codeRepository": "https://github.com/badenpiland/omareader",
+      "license": "https://opensource.org/licenses/MIT",
+      "image": "https://omareader.com/img/social-card.png",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Baden Piland",
+        "url": "https://github.com/badenpiland"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Omareader?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Omareader is a free, open-source Chromium browser extension for Omarchy Linux that repaints web pages in your active Omarchy theme and updates every open tab automatically whenever you switch themes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install Omareader?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run curl -fsSL https://omareader.com/install | bash in your terminal, then restart your browser. To target a specific browser instead of your Omarchy default, set OMAREADER_BROWSER to chromium, chrome, brave, brave-origin, or edge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browsers does Omareader support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Omareader supports Chromium, Google Chrome, Brave, Brave Origin, and Microsoft Edge on Omarchy. Firefox and Zen are coming in a future version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pause Omareader on a site or everywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Alt+Shift+U to toggle Omareader for the current site, or Alt+Shift+O to toggle it everywhere. You can also flip either switch in the toolbar popup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Omareader collect data or require an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Omareader has no accounts and no telemetry. It reads your active Omarchy theme locally through a small native host, with an optional daily fetch of Dark Reader site fixes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I uninstall Omareader?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Remove the extension manifest, native messaging host file, and /usr/share/omareader as documented in the GitHub README, then restart your browser."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script>(function(){try{var t=localStorage.getItem("omareader-site-theme");if(t&&/^[a-z0-9-]+$/.test(t))document.documentElement.dataset.theme=t}catch(e){}})();</script>
 </head>
 <body>
 <header>
   <div class="in">
     <a class="logo" href="/" aria-label="omareader home"><span class="glyph"></span><b>omareader</b></a>
-    <nav class="main"><a href="https://github.com/badenpiland/omareader#readme">Manual</a><a href="https://github.com/badenpiland/omareader/releases">Releases</a><a href="https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md">Changelog</a></nav>
+    <nav class="main"><a href="#faq">FAQ</a><a href="https://github.com/badenpiland/omareader#readme">Manual</a><a href="https://github.com/badenpiland/omareader/releases">Releases</a><a href="https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md">Changelog</a></nav>
     <div class="right">
       <button class="icon-btn" id="open" type="button" aria-label="Change website theme" title="Change website theme (t)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.9 1.4-1.8l-.3-.9c-.4-1.1.4-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
@@ -42,7 +139,7 @@
     <h1 class="word">omareader</h1>
     <p class="tag">Your Omarchy theme, on every web page.</p>
     <p class="lede">A Chromium extension that repaints the web in your current Omarchy theme, and follows along the moment you switch.</p>
-    <div class="install"><code id="cmd"><i>$ </i>curl -fsSL https://omareader.com/install | bash</code><button id="copy" type="button">copy</button></div>
+    <div class="install"><code id="cmd"><i>$ </i>curl -fsSL https://omareader.com/install | bash</code><button id="copy" type="button" aria-live="polite">copy</button></div>
     <p class="fine">Installs into your Omarchy default browser. Restart the browser after. <a href="https://github.com/badenpiland/omareader/blob/main/install.sh">Read the script</a>.</p>
   </section>
 
@@ -62,8 +159,8 @@
         </article>
         <div class="popup" role="group" aria-label="Omareader popup">
           <div class="ph"><span class="logo"><span class="glyph"></span><b>omareader</b></span><span id="pname">tokyo-night</span></div>
-          <button class="row" id="all" role="switch" aria-checked="true">everywhere<span class="sw"></span></button>
-          <button class="row" id="site" role="switch" aria-checked="true">wikipedia<span class="sw"></span></button>
+          <button class="row" id="all" type="button" role="switch" aria-checked="true">everywhere<span class="sw"></span></button>
+          <button class="row" id="site" type="button" role="switch" aria-checked="true">wikipedia<span class="sw"></span></button>
           <div class="pf"><span>▣ fetch site fixes daily</span><span>__VERSION__</span></div>
         </div>
       </div>
@@ -89,6 +186,38 @@
       <div class="browsers"><div>Chromium</div><div>Chrome</div><div>Brave</div><div>Brave Origin</div><div>Edge</div></div>
     </section>
   </div>
+
+  <div class="band">
+    <section class="in sec" id="faq">
+      <div class="sec-head"><h2>Questions</h2><p>Short answers on install, browsers and privacy.</p></div>
+      <div class="faq">
+        <details>
+          <summary>What is Omareader?</summary>
+          <p>Omareader is a free, open-source Chromium browser extension for Omarchy Linux that repaints web pages in your active Omarchy theme and updates every open tab automatically whenever you switch themes.</p>
+        </details>
+        <details>
+          <summary>How do I install Omareader?</summary>
+          <p>Run <code>curl -fsSL https://omareader.com/install | bash</code> in your terminal, then restart your browser. To target a specific browser instead of your Omarchy default, set <code>OMAREADER_BROWSER</code> to <code>chromium</code>, <code>chrome</code>, <code>brave</code>, <code>brave-origin</code> or <code>edge</code>.</p>
+        </details>
+        <details>
+          <summary>Which browsers does Omareader support?</summary>
+          <p>Chromium, Google Chrome, Brave, Brave Origin and Microsoft Edge on Omarchy. Firefox and Zen are coming in a future version.</p>
+        </details>
+        <details>
+          <summary>How do I pause Omareader on a site or everywhere?</summary>
+          <p>Press <kbd>alt+shift+u</kbd> to toggle Omareader for the current site, or <kbd>alt+shift+o</kbd> to toggle it everywhere. You can also flip either switch in the toolbar popup.</p>
+        </details>
+        <details>
+          <summary>Does Omareader collect data or require an account?</summary>
+          <p>No. Omareader has no accounts and no telemetry. It reads your active Omarchy theme locally through a small native host, with an optional daily fetch of Dark Reader site fixes.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall Omareader?</summary>
+          <p>Remove the extension manifest, native messaging host file and <code>/usr/share/omareader</code> as shown in the <a href="https://github.com/badenpiland/omareader#readme">GitHub README</a>, then restart your browser.</p>
+        </details>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer>
@@ -103,6 +232,7 @@
 </footer>
 
 <div class="picker" id="picker" hidden role="dialog" aria-modal="true" aria-label="Change website theme">
+  <button class="close" id="close" type="button" aria-label="Close theme picker">×</button>
   <button class="arrow l" id="prev" type="button" aria-label="Previous theme">&lt;</button>
   <div>
     <div class="stage" id="stage"></div>

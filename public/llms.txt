@@ -1,0 +1,51 @@
+# Omareader
+
+> A free, open-source Chromium browser extension for Omarchy Linux that repaints every web page in your active Omarchy theme and updates every open tab automatically the moment you switch themes.
+
+- Current release: __VERSION__
+- License: MIT (bundles Dark Reader's engine, MIT; not affiliated with Omarchy or Dark Reader)
+- Website: https://omareader.com/
+- Source code: https://github.com/badenpiland/omareader
+
+## Install
+
+```bash
+curl -fsSL https://omareader.com/install | bash
+```
+
+Installs into your Omarchy default browser and configures the local native messaging host. Restart the browser afterward.
+
+To target a specific browser (`chromium`, `chrome`, `brave`, `brave-origin`, or `edge`), set `OMAREADER_BROWSER`:
+
+```bash
+curl -fsSL https://omareader.com/install | OMAREADER_BROWSER=brave-origin bash
+```
+
+## Supported Browsers
+
+- Chromium
+- Google Chrome
+- Brave
+- Brave Origin
+- Microsoft Edge
+
+Firefox and Zen are coming in a future version.
+
+## Controls & Shortcuts
+
+- Toggle for the current site: `Alt+Shift+U`
+- Toggle everywhere: `Alt+Shift+O`
+- Toolbar popup: shows active Omarchy theme name, everywhere/site switches, and optional daily fetch of Dark Reader site fixes.
+
+## Privacy
+
+Omareader requires no account and collects no telemetry. Active theme colors and fonts are read locally from your Omarchy configuration via a small native host.
+
+## Links
+
+- [Manual & Uninstall Instructions](https://github.com/badenpiland/omareader#readme)
+- [Install Script](https://github.com/badenpiland/omareader/blob/main/install.sh)
+- [Latest Release](https://github.com/badenpiland/omareader/releases/latest)
+- [Changelog](https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md)
+- [Omarchy](https://omarchy.org)
+- [Omarchy Inclusion Discussion](https://github.com/omacom/omarchy/discussions/14632)
