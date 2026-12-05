@@ -91,14 +91,8 @@ h2 { margin: 0; font: 600 26px/1.2 var(--head); letter-spacing: -.025em; color: 
 .media { margin: 0; border: 1px solid var(--t-surface-2); background: var(--t-bg); line-height: 0; }
 .media img { display: block; width: 100%; height: auto; }
 
-/* Theme name list, slash-separated */
-.names { margin: 0; font-size: 14px; line-height: 2; color: var(--t-muted); }
-.names button { font: inherit; background: none; border: 0; padding: 0; color: var(--t-second); cursor: pointer; }
-.names button:hover { color: var(--t-text); }
-.names button[aria-current="true"] { color: var(--t-brand); text-decoration: underline; text-underline-offset: 4px; }
-.hint { margin: -12px 0 0; font-size: 12.5px; color: var(--t-muted); }
+.hint { margin: 0; font-size: 12.5px; color: var(--t-muted); }
 .hint kbd { font: 700 12px var(--mono); color: var(--t-text); border: 1px solid var(--t-border); padding: 0 4px; }
-.names .sep { padding: 0 8px; color: var(--t-border); }
 
 /* Facts */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

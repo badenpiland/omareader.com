@@ -1,6 +1,6 @@
 const THEMES = [{"id": "catppuccin", "name": "Catppuccin"}, {"id": "catppuccin-latte", "name": "Catppuccin Latte"}, {"id": "ethereal", "name": "Ethereal"}, {"id": "everforest", "name": "Everforest"}, {"id": "flexoki-light", "name": "Flexoki Light"}, {"id": "gruvbox", "name": "Gruvbox"}, {"id": "hackerman", "name": "Hackerman"}, {"id": "kanagawa", "name": "Kanagawa"}, {"id": "last-horizon", "name": "Last Horizon"}, {"id": "lumon", "name": "Lumon"}, {"id": "lupine", "name": "Lupine"}, {"id": "matte-black", "name": "Matte Black"}, {"id": "miasma", "name": "Miasma"}, {"id": "nord", "name": "Nord"}, {"id": "osaka-jade", "name": "Osaka Jade"}, {"id": "retro-82", "name": "Retro 82"}, {"id": "ristretto", "name": "Ristretto"}, {"id": "rose-pine", "name": "Rosé Pine"}, {"id": "solitude", "name": "Solitude"}, {"id": "tokyo-night", "name": "Tokyo Night"}, {"id": "vantablack", "name": "Vantablack"}, {"id": "white", "name": "White"}];
 const root = document.documentElement;
-const names = document.getElementById("names"), stage = document.getElementById("stage"), picker = document.getElementById("picker");
+const stage = document.getElementById("stage"), picker = document.getElementById("picker");
 const byId = Object.fromEntries(THEMES.map(t => [t.id, t]));
 if (!byId[root.dataset.theme]) root.dataset.theme = "tokyo-night";
 
@@ -14,10 +14,6 @@ function set(id) {
     const bg = getComputedStyle(root).getPropertyValue("--t-bg").trim();
     if (bg) themeColorMeta.setAttribute("content", bg);
   }
-  names.querySelectorAll("button").forEach(b => {
-    if (b.dataset.t === id) b.setAttribute("aria-current", "true");
-    else b.removeAttribute("aria-current");
-  });
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-tr")));
 }
 function apply(id, frosted, after) {
@@ -26,14 +22,6 @@ function apply(id, frosted, after) {
   if (frosted) root.classList.add("frost");
   document.startViewTransition(go).finished.finally(() => root.classList.remove("frost"));
 }
-
-THEMES.forEach((t, i) => {
-  if (i) names.insertAdjacentHTML("beforeend", '<span class="sep">/</span>');
-  const b = document.createElement("button");
-  b.type = "button"; b.textContent = t.name; b.dataset.t = t.id;
-  b.onclick = () => apply(t.id);
-  names.append(b);
-});
 
 /* Picker */
 let at = 0, open = false, returnFocusTo = null;
