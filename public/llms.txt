@@ -33,8 +33,8 @@ Firefox and Zen are coming in a future version.
 
 ## Controls & Shortcuts
 
-- Toggle for the current site: `Alt+Shift+U`
-- Toggle everywhere: `Alt+Shift+O`
+- Toggle everywhere: `Alt+Shift+U`
+- Toggle for the current site: `Alt+Shift+O`
 - Toolbar popup: shows active Omarchy theme name, everywhere/site switches, and optional daily fetch of Dark Reader site fixes.
 
 ## Privacy

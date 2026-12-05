@@ -93,7 +93,7 @@
           "name": "How do I pause Omareader on a site or everywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Press Alt+Shift+U to toggle Omareader for the current site, or Alt+Shift+O to toggle it everywhere. You can also flip either switch in the toolbar popup."
+            "text": "Press Alt+Shift+U to toggle Omareader everywhere, or Alt+Shift+O to toggle it for the current site. You can also flip either switch in the toolbar popup."
           }
         },
         {
@@ -136,9 +136,9 @@
 
 <main id="top">
   <section class="in hero" id="install">
-    <h1 class="word">omareader</h1>
+    <h1 class="word"><span class="glyph" aria-hidden="true"></span><span>omareader</span></h1>
     <p class="tag">Your Omarchy theme, on every web page.</p>
-    <p class="lede">A Chromium extension that repaints the web in your current Omarchy theme, and follows along the moment you switch.</p>
+    <p class="lede">A Chromium extension that repaints the web in your current Omarchy theme and follows along the moment you switch.</p>
     <div class="install"><code id="cmd"><i>$ </i>curl -fsSL https://omareader.com/install | bash</code><button id="copy" type="button" aria-live="polite">copy</button></div>
     <p class="fine">Installs into your Omarchy default browser. Restart the browser after. <a href="https://github.com/badenpiland/omareader/blob/main/install.sh">Read the script</a>.</p>
   </section>
@@ -146,24 +146,12 @@
   <div class="band deep">
     <section class="in sec">
       <div class="sec-head">
-        <h2>Pick a theme, the web follows</h2>
-        <p>Switch Omarchy's theme and every open tab changes with it. Try it here: this site wears the theme too.</p>
+        <h2>Switch themes, the web follows</h2>
+        <p>Every open tab recolors the moment you switch in Omarchy. Try any theme on this page below.</p>
       </div>
-      <div class="demo">
-        <div class="bar"><span>◂ ▸</span><span class="url">en.wikipedia.org/wiki/The_Blue_Marble</span><span class="glyph"></span></div>
-        <article class="page" id="page">
-          <p class="date">December 7, 1972</p>
-          <h3>The Blue Marble</h3>
-          <p>The crew of Apollo 17 took this picture on the way to the <a href="#top">Moon</a>, about 18,000 miles out. It is still just a page on the web: a heading, a paragraph and a link.</p>
-          <p>Every color it draws moves to the closest of the theme's own.</p>
-        </article>
-        <div class="popup" role="group" aria-label="Omareader popup">
-          <div class="ph"><span class="logo"><span class="glyph"></span><b>omareader</b></span><span id="pname">tokyo-night</span></div>
-          <button class="row" id="all" type="button" role="switch" aria-checked="true">everywhere<span class="sw"></span></button>
-          <button class="row" id="site" type="button" role="switch" aria-checked="true">wikipedia<span class="sw"></span></button>
-          <div class="pf"><span>▣ fetch site fixes daily</span><span>__VERSION__</span></div>
-        </div>
-      </div>
+      <figure class="media">
+        <img src="/img/switch.gif" width="960" height="540" alt="Switching Omarchy themes while Omareader recolors the page live" decoding="async">
+      </figure>
       <p class="names" id="names"></p>
       <p class="hint">Press <kbd>t</kbd> or the palette icon to browse all 22 themes.</p>
     </section>
@@ -173,21 +161,18 @@
     <section class="in sec">
       <div class="sec-head"><h2>Small on purpose</h2><p>Two switches and nothing to configure.</p></div>
       <div class="cards">
-        <div class="card"><h3>Follows your theme</h3><p>Background, text, accents and the monospace font come from the theme Omarchy has set right now.</p></div>
-        <div class="card"><h3>The theme's own colors</h3><p>Reds, greens and blues on a page move to the theme's red, green and blue. Text stays readable.</p></div>
-        <div class="card"><h3>Two switches</h3><p>Everywhere, or just this site. <kbd>alt+shift+u</kbd> and <kbd>alt+shift+o</kbd>.</p></div>
+        <div class="card"><h3>Follows your theme</h3><p>Background, text, accents and monospace font come straight from your active Omarchy theme.</p></div>
+        <div class="card"><h3>The theme's own colors</h3><p>Page colors snap to your theme's palette while keeping text readable, powered by Dark Reader's engine.</p></div>
+        <div class="card"><h3>Two switches</h3><p>Everywhere (<kbd>alt+shift+u</kbd>) or just this site (<kbd>alt+shift+o</kbd>).</p></div>
+      </div>
+      <div class="browsers-wrap">
+        <div class="browsers"><div>Chromium</div><div>Chrome</div><div>Brave</div><div>Brave Origin</div><div>Edge</div></div>
+        <p class="soon">Firefox and Zen are coming in a future version.</p>
       </div>
     </section>
   </div>
 
   <div class="band deep">
-    <section class="in sec">
-      <div class="sec-head"><h2>Works in your browser</h2><p class="soon">Firefox and Zen are coming in a future version.</p></div>
-      <div class="browsers"><div>Chromium</div><div>Chrome</div><div>Brave</div><div>Brave Origin</div><div>Edge</div></div>
-    </section>
-  </div>
-
-  <div class="band">
     <section class="in sec" id="faq">
       <div class="sec-head"><h2>Questions</h2><p>Short answers on install, browsers and privacy.</p></div>
       <div class="faq">
@@ -205,7 +190,7 @@
         </details>
         <details>
           <summary>How do I pause Omareader on a site or everywhere?</summary>
-          <p>Press <kbd>alt+shift+u</kbd> to toggle Omareader for the current site, or <kbd>alt+shift+o</kbd> to toggle it everywhere. You can also flip either switch in the toolbar popup.</p>
+          <p>Press <kbd>alt+shift+u</kbd> to toggle Omareader everywhere, or <kbd>alt+shift+o</kbd> to toggle it for the current site. You can also flip either switch in the toolbar popup.</p>
         </details>
         <details>
           <summary>Does Omareader collect data or require an account?</summary>

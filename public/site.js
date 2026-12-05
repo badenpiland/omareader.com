@@ -10,7 +10,6 @@ function set(id) {
   root.classList.add("no-tr");
   root.dataset.theme = id;
   try { localStorage.setItem("omareader-site-theme", id); } catch (e) {}
-  document.getElementById("pname").textContent = id;
   if (themeColorMeta) {
     const bg = getComputedStyle(root).getPropertyValue("--t-bg").trim();
     if (bg) themeColorMeta.setAttribute("content", bg);
@@ -100,13 +99,6 @@ addEventListener("keydown", e => {
 let sx = null;
 picker.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
 picker.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 44) show(at + (dx < 0 ? 1 : -1)); sx = null; });
-
-/* Popup switches turn the example page's theme off and on */
-const all = document.getElementById("all"), site = document.getElementById("site"), page = document.getElementById("page");
-[all, site].forEach(b => b.onclick = () => {
-  b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true");
-  page.classList.toggle("off", !(all.getAttribute("aria-checked") === "true" && site.getAttribute("aria-checked") === "true"));
-});
 
 const copy = document.getElementById("copy");
 copy.onclick = () => {
