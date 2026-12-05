@@ -1,12 +1,13 @@
 // Build the site into dist/: copy public/, fill in the latest release
 // version, and pin the inline theme script in the CSP by its hash.
-// No dependencies. Cloudflare Pages runs: node scripts/build.mjs
+// No dependencies. Cloudflare Workers Builds runs: node scripts/build.mjs
 import { createHash } from "node:crypto";
-import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const REPO = "badenpiland/omareader";
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const src = join(root, "public");
 const out = join(root, "dist");
 
@@ -54,18 +55,38 @@ async function latestVersion() {
   return "latest";
 }
 
+function applyTokens(text, version, buildDate) {
+  let result = text;
+  if (version === "latest") {
+    result = result.replaceAll("Latest release __VERSION__", "Latest release");
+  }
+  return result.replaceAll("__VERSION__", version).replaceAll("__BUILD_DATE__", buildDate);
+}
+
 const version = await latestVersion();
+const buildDate = new Date().toISOString().slice(0, 10);
 rmSync(out, { recursive: true, force: true });
 cpSync(src, out, { recursive: true });
 
 const hashes = new Set();
 for (const name of readdirSync(out).filter((f) => f.endsWith(".html"))) {
   const file = join(out, name);
-  const html = readFileSync(file, "utf8").replaceAll("__VERSION__", version);
+  const html = applyTokens(readFileSync(file, "utf8"), version, buildDate);
   for (const [, body] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     hashes.add(`'sha256-${createHash("sha256").update(body).digest("base64")}'`);
   }
   writeFileSync(file, html);
+}
+
+if (hashes.size === 0) {
+  throw new Error("No inline <script> blocks found; refusing to emit an empty CSP hash.");
+}
+
+for (const name of ["llms.txt", "sitemap.xml"]) {
+  const file = join(out, name);
+  if (existsSync(file)) {
+    writeFileSync(file, applyTokens(readFileSync(file, "utf8"), version, buildDate));
+  }
 }
 
 const headersFile = join(out, "_headers");
@@ -74,4 +95,4 @@ writeFileSync(
   readFileSync(headersFile, "utf8").replace("__INLINE_SCRIPT_HASH__", [...hashes].join(" ")),
 );
 
-console.log(`Built dist/ with Omareader ${version}.`);
+console.log(`Built dist/ with Omareader ${version} (${buildDate}).`);
