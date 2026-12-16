@@ -27,7 +27,7 @@ Cloudflare Workers Builds builds every push to `main` and gives each pull reques
 | --- | --- |
 | Build command | `node scripts/build.mjs` |
 | Deploy command | `npx wrangler deploy` |
-| Non-production branch deploy command | `npx wrangler versions upload` |
+| Non-production branch deploy command | `npx wrangler preview` |
 | Root directory | (blank) |
 
 ### Post-connect Cloudflare dashboard checklist
