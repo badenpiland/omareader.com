@@ -6,6 +6,8 @@
 <title>Omareader: Omarchy themes for the web</title>
 <meta name="description" content="A browser extension that repaints every web page in your current Omarchy theme, and follows along the moment you switch.">
 <link rel="canonical" href="https://omareader.com/">
+<meta name="author" content="Baden Piland">
+<link rel="author" href="https://badenpiland.com/">
 <meta name="theme-color" content="#1a1b26">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
@@ -32,13 +34,27 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": "https://badenpiland.com/#person",
+      "name": "Baden Piland",
+      "url": "https://badenpiland.com/",
+      "sameAs": [
+        "https://github.com/badenpiland"
+      ]
+    },
+    {
       "@type": "WebSite",
+      "@id": "https://omareader.com/#website",
       "name": "Omareader",
       "url": "https://omareader.com/",
-      "description": "A browser extension that repaints every web page in your current Omarchy theme, and follows along the moment you switch."
+      "description": "A browser extension that repaints every web page in your current Omarchy theme, and follows along the moment you switch.",
+      "publisher": {
+        "@id": "https://badenpiland.com/#person"
+      }
     },
     {
       "@type": "SoftwareApplication",
+      "@id": "https://omareader.com/#software",
       "name": "Omareader",
       "url": "https://omareader.com/",
       "description": "A free, open-source Chromium browser extension for Omarchy Linux that repaints every web page in your active Omarchy theme and updates every open tab the moment you switch themes.",
@@ -56,9 +72,7 @@
         "priceCurrency": "USD"
       },
       "author": {
-        "@type": "Person",
-        "name": "Baden Piland",
-        "url": "https://github.com/badenpiland"
+        "@id": "https://badenpiland.com/#person"
       }
     },
     {
@@ -109,7 +123,7 @@
           "name": "How do I uninstall Omareader?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Remove the extension manifest, native messaging host file, and /usr/share/omareader as documented in the GitHub README, then restart your browser."
+            "text": "Run curl -fsSL https://omareader.com/uninstall | bash in your terminal, then restart your browser."
           }
         }
       ]
@@ -197,7 +211,7 @@
         </details>
         <details>
           <summary>How do I uninstall Omareader?</summary>
-          <p>Remove the extension manifest, native messaging host file and <code>/usr/share/omareader</code> as shown in the <a href="https://github.com/badenpiland/omareader#readme">GitHub README</a>, then restart your browser.</p>
+          <p>Run <code>curl -fsSL https://omareader.com/uninstall | bash</code> in your terminal, then restart your browser. <a href="https://github.com/badenpiland/omareader/blob/main/uninstall.sh">Read the script</a>.</p>
         </details>
       </div>
     </section>
@@ -211,7 +225,7 @@
       <div><strong>Project</strong><a href="https://github.com/badenpiland/omareader">GitHub</a><a href="https://github.com/badenpiland/omareader/releases/latest">Latest release __VERSION__</a><a href="https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md">Changelog</a></div>
       <div><strong>Omarchy</strong><a href="https://omarchy.org">omarchy.org</a><a href="https://github.com/omacom/omarchy/discussions/14632">Inclusion discussion</a></div>
     </div>
-    <div class="legal">MIT. Bundles Dark Reader's engine (MIT). Not affiliated with Omarchy or Dark Reader.</div>
+    <div class="legal">Made by <a href="https://badenpiland.com/" rel="author">Baden Piland</a>. MIT. Bundles Dark Reader's engine (MIT). Not affiliated with Omarchy or Dark Reader.</div>
   </div>
 </footer>
 

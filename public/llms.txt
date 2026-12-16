@@ -6,6 +6,7 @@
 - License: MIT (bundles Dark Reader's engine, MIT; not affiliated with Omarchy or Dark Reader)
 - Website: https://omareader.com/
 - Source code: https://github.com/badenpiland/omareader
+- Author: [Baden Piland](https://badenpiland.com/)
 
 ## Install
 
@@ -20,6 +21,14 @@ To target a specific browser (`chromium`, `chrome`, `brave`, `brave-origin`, or 
 ```bash
 curl -fsSL https://omareader.com/install | OMAREADER_BROWSER=brave-origin bash
 ```
+
+## Uninstall
+
+```bash
+curl -fsSL https://omareader.com/uninstall | bash
+```
+
+Removes Omareader and its native messaging host. Restart the browser afterward.
 
 ## Supported Browsers
 
@@ -43,9 +52,11 @@ Omareader requires no account and collects no telemetry. Active theme colors and
 
 ## Links
 
-- [Manual & Uninstall Instructions](https://github.com/badenpiland/omareader#readme)
+- [Manual & README](https://github.com/badenpiland/omareader#readme)
 - [Install Script](https://github.com/badenpiland/omareader/blob/main/install.sh)
+- [Uninstall Script](https://github.com/badenpiland/omareader/blob/main/uninstall.sh)
 - [Latest Release](https://github.com/badenpiland/omareader/releases/latest)
 - [Changelog](https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md)
+- [Baden Piland](https://badenpiland.com/)
 - [Omarchy](https://omarchy.org)
 - [Omarchy Inclusion Discussion](https://github.com/omacom/omarchy/discussions/14632)
