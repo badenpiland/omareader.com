@@ -4,6 +4,9 @@
 /install      https://raw.githubusercontent.com/badenpiland/omareader/main/install.sh  302
 /install/     https://raw.githubusercontent.com/badenpiland/omareader/main/install.sh  302
 /install.sh   https://raw.githubusercontent.com/badenpiland/omareader/main/install.sh  302
+/uninstall    https://raw.githubusercontent.com/badenpiland/omareader/main/uninstall.sh  302
+/uninstall/   https://raw.githubusercontent.com/badenpiland/omareader/main/uninstall.sh  302
+/uninstall.sh https://raw.githubusercontent.com/badenpiland/omareader/main/uninstall.sh  302
 /github       https://github.com/badenpiland/omareader                                   302
 /releases     https://github.com/badenpiland/omareader/releases/latest                   302
 /changelog    https://github.com/badenpiland/omareader/blob/main/CHANGELOG.md             302

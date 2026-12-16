@@ -3,7 +3,7 @@
 The website for [Omareader](https://github.com/badenpiland/omareader): one static page, hosted on Cloudflare Workers Static Assets.
 
 - `public/` is the site: plain HTML, CSS and a little JavaScript. No framework.
-- `public/_redirects` holds the short links (`/install`, `/github`, `/releases`, `/changelog`).
+- `public/_redirects` holds the short links (`/install`, `/uninstall`, `/github`, `/releases`, `/changelog`).
 - `public/_headers` sets the security headers and asset caching.
 - `wrangler.jsonc` configures Cloudflare Workers Static Assets (`dist/` and custom `404.html`).
 - `scripts/build.mjs` copies `public/` to `dist/`, fills in the latest Omareader release, and pins the inline theme script in the Content-Security-Policy by its hash.
@@ -27,7 +27,7 @@ Cloudflare Workers Builds builds every push to `main` and gives each pull reques
 | --- | --- |
 | Build command | `node scripts/build.mjs` |
 | Deploy command | `npx wrangler deploy` |
-| Non-production branch deploy command | `npx wrangler preview` |
+| Non-production branch deploy command | `npx wrangler versions upload` |
 | Root directory | (blank) |
 
 ### Post-connect Cloudflare dashboard checklist
